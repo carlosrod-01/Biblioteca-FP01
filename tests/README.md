@@ -18,3 +18,7 @@ Ejecutar las pruebas automatizadas indicadas en el README principal. No requiere
 | T10 | Salir y reiniciar | Se restaura el catálogo inicial (no hay persistencia). |
 
 Para cada nueva Milestone, añadir casos de prueba y registrar resultados esperados, obtenidos y PASS/FAIL.
+
+## Prueba manual: género literario
+
+Añade un libro con un género, lista el catálogo y comprueba que aparece. Préstalo y devuélvelo para verificar que el género se conserva. Intenta añadir otro libro sin género y confirma que se rechaza.
