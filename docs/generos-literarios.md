@@ -17,3 +17,9 @@ Registrar el género literario de cada libro y mostrarlo en el catálogo.
 - `src/main/java/biblioteca/Biblioteca.java`: recibir y validar el género.
 - `src/main/java/biblioteca/Main.java`: solicitarlo al añadir y mostrarlo al listar.
 - `tests/BibliotecaTest.java`: comprobar que el género se guarda y se muestra correctamente.
+
+## Ejemplo de uso
+
+Al añadir *El principito*, se solicita el género, por ejemplo, `Novela corta`. Al listar el catálogo, aparece junto al título, el autor y el estado.
+
+Si se intenta añadir un libro sin género, el programa informa que el dato es obligatorio y no registra el libro.
