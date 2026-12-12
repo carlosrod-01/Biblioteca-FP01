@@ -38,6 +38,13 @@ public class BibliotecaTest {
         && "Fantasía".equals(b.listar().get(1).genero()), "Conservar género al prestar");
         comprobar(b.devolver(d.id())
         && "Fantasía".equals(b.listar().get(1).genero()), "Conservar género al devolver");
+        boolean generoInvalido = false;
+        try {
+        b.agregar("Libro D", "Autor D", " ");
+        } catch (IllegalArgumentException ex) {
+        generoInvalido = true;
+        }
+        comprobar(generoInvalido, "Rechazar género vacío");
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
