@@ -18,3 +18,9 @@ Permitir localizar libros del catálogo por título o por autor.
 - Se puede buscar por título y por autor.
 - Los resultados muestran la información del libro.
 - Una búsqueda sin coincidencias informa al usuario.
+
+## Ejemplos
+
+- `quijo` encuentra *Don Quijote de la Mancha*.
+- `CERVANTES` encuentra libros cuyo autor sea Miguel de Cervantes.
+- `asimov` no encuentra coincidencias y muestra el mensaje informativo.
