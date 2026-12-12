@@ -12,7 +12,7 @@ public class Main {
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
                 System.out.println("\n=== Biblioteca-FP v1.0 ===");
-                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar libros\n0. Salir");
+                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar libros\n7. Ver estadísticas del catálogo\n0. Salir");
                 System.out.print("Opción: ");
                 if (!entrada.hasNextLine()) return;
                 String opcion = entrada.nextLine().strip();
@@ -60,9 +60,28 @@ public class Main {
                             } else {
                             for (Libro libro : resultados) {
                             String estado = libro.disponible() ? "Disponible" : "Prestado a " + libro.prestatario();
-                            System.out.printf("%d | %s | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), libro.genero(), estado);                            }
+                            System.out.printf("%d | %s | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), libro.genero(), estado);      
+                      }
                    }
             }
+
+                        case "7" -> {
+    System.out.println("Total de libros: " + biblioteca.listar().size());
+    System.out.println("Disponibles: " + biblioteca.contarDisponibles());
+    System.out.println("Prestados: " + biblioteca.contarPrestados());
+    System.out.println("Libros por género:");
+
+    var cantidades = biblioteca.contarPorGenero();
+    if (cantidades.isEmpty()) {
+        System.out.println("  (sin libros)");
+    } else {
+        cantidades.forEach((genero, cantidad) ->
+                System.out.println("  " + genero + ": " + cantidad));
+    }
+}
+                  
+                    
+                        
                         case "0" -> { System.out.println("Hasta pronto."); return; }
                         default -> System.out.println("Opción no válida.");
                     }
