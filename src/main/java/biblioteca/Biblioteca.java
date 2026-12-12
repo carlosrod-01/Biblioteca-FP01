@@ -32,6 +32,28 @@ public Libro agregar(String titulo, String autor, String genero) {
         return new ArrayList<>(libros.values());
     }
 
+    public int contarDisponibles() {
+    int total = 0;
+    for (Libro libro : libros.values()) {
+        if (libro.disponible()) {
+            total++;
+        }
+    }
+    return total;
+}
+
+public int contarPrestados() {
+    return libros.size() - contarDisponibles();
+}
+
+public Map<String, Integer> contarPorGenero() {
+    Map<String, Integer> cantidades = new LinkedHashMap<>();
+    for (Libro libro : libros.values()) {
+        cantidades.merge(libro.genero(), 1, Integer::sum);
+    }
+    return cantidades;
+}
+
     public List<Libro> buscar(String consulta) {
     if (consulta == null || consulta.isBlank()) return List.of();
 
