@@ -14,6 +14,10 @@ public class BibliotecaTest {
         Biblioteca b = new Biblioteca();
         Libro a = b.agregar("Libro A", "Autor A");
         Libro c = b.agregar("Libro B", "Autor B");
+        comprobar(b.buscar("libro a").size() == 1
+        && b.buscar("libro a").get(0).id() == a.id(), "Búsqueda parcial por título");
+        comprobar(b.buscar("AUTOR B").size() == 1
+        && b.buscar("AUTOR B").get(0).id() == c.id(), "Búsqueda por autor sin distinguir mayúsculas");
         comprobar(a.id() != c.id() && b.listar().size() == 2, "Alta e identificadores únicos");
         comprobar(a.disponible(), "Disponibilidad inicial");
         comprobar(b.prestar(a.id(), "Ana") && !b.listar().get(0).disponible(), "Préstamo");
@@ -26,6 +30,8 @@ public class BibliotecaTest {
         boolean invalido = false;
         try { b.agregar(" ", "Autor"); } catch (IllegalArgumentException ex) { invalido = true; }
         comprobar(invalido && b.listar().size() == 1, "Validación de título vacío");
+        comprobar(b.buscar("inexistente").isEmpty(), "Búsqueda sin coincidencias");
+        comprobar(b.buscar(" ").isEmpty(), "Búsqueda vacía");
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
