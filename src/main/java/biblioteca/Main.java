@@ -7,8 +7,8 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         Biblioteca biblioteca = new Biblioteca();
-        biblioteca.agregar("Don Quijote de la Mancha", "Miguel de Cervantes");
-        biblioteca.agregar("La metamorfosis", "Franz Kafka");
+        biblioteca.agregar("Don Quijote de la Mancha", "Miguel de Cervantes", "Novela");
+        biblioteca.agregar("La metamorfosis", "Franz Kafka", "Novela corta");
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
                 System.out.println("\n=== Biblioteca-FP v1.0 ===");
@@ -19,15 +19,23 @@ public class Main {
                 try {
                     switch (opcion) {
                         case "1" -> {
-                            if (biblioteca.listar().isEmpty()) System.out.println("Catálogo vacío.");
-                            for (Libro libro : biblioteca.listar()) {
-                                String estado = libro.disponible() ? "Disponible" : "Prestado a " + libro.prestatario();
-                                System.out.printf("%d | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), estado);
-                            }
-                        }
+    if (biblioteca.listar().isEmpty()) {
+        System.out.println("Catálogo vacío.");
+    }
+    for (Libro libro : biblioteca.listar()) {
+        String estado = libro.disponible()
+                ? "Disponible"
+                : "Prestado a " + libro.prestatario();
+        System.out.printf(
+                "%d | %s | %s | %s | %s%n",
+                libro.id(), libro.titulo(), libro.autor(), libro.genero(), estado
+        );
+    }
+}
                         case "2" -> {
                             String titulo = leer(entrada, "Título: ");
                             String autor = leer(entrada, "Autor: ");
+                            String genero = leer(entrada, "Género: ");
                             Libro libro = biblioteca.agregar(titulo, autor);
                             System.out.println("Libro añadido. ID: " + libro.id());
                         }
@@ -45,17 +53,16 @@ public class Main {
                             System.out.println(biblioteca.eliminar(id) ? "Libro eliminado." : "Libro inexistente o prestado.");
                         }
                         case "6" -> {
-    String consulta = leer(entrada, "Título o autor: ");
-    List<Libro> resultados = biblioteca.buscar(consulta);
-    if (resultados.isEmpty()) {
-        System.out.println("No se encontraron libros.");
-    } else {
-        for (Libro libro : resultados) {
-            String estado = libro.disponible() ? "Disponible" : "Prestado a " + libro.prestatario();
-            System.out.printf("%d | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), estado);
-        }
-    }
-}
+                            String consulta = leer(entrada, "Título o autor: ");
+                            List<Libro> resultados = biblioteca.buscar(consulta);
+                            if (resultados.isEmpty()) {
+                            System.out.println("No se encontraron libros.");
+                            } else {
+                            for (Libro libro : resultados) {
+                            String estado = libro.disponible() ? "Disponible" : "Prestado a " + libro.prestatario();
+                            System.out.printf("%d | %s | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), libro.genero(), estado);                            }
+                   }
+            }
                         case "0" -> { System.out.println("Hasta pronto."); return; }
                         default -> System.out.println("Opción no válida.");
                     }
