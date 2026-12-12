@@ -30,6 +30,8 @@ public class BibliotecaTest {
         boolean invalido = false;
         try { b.agregar(" ", "Autor"); } catch (IllegalArgumentException ex) { invalido = true; }
         comprobar(invalido && b.listar().size() == 1, "Validación de título vacío");
+        comprobar(b.buscar("inexistente").isEmpty(), "Búsqueda sin coincidencias");
+        comprobar(b.buscar(" ").isEmpty(), "Búsqueda vacía");
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
