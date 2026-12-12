@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Locale;
 
 /** Lógica de negocio del catálogo y los préstamos. */
 public class Biblioteca {
@@ -19,6 +20,16 @@ public class Biblioteca {
     public List<Libro> listar() {
         return new ArrayList<>(libros.values());
     }
+
+    public List<Libro> buscar(String consulta) {
+    if (consulta == null || consulta.isBlank()) return List.of();
+
+    String texto = consulta.strip().toLowerCase(Locale.ROOT);
+    return libros.values().stream()
+            .filter(libro -> libro.titulo().toLowerCase(Locale.ROOT).contains(texto)
+                    || libro.autor().toLowerCase(Locale.ROOT).contains(texto))
+            .toList();
+}
 
     public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
