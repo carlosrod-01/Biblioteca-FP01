@@ -22,3 +22,34 @@ Para cada nueva Milestone, añadir casos de prueba y registrar resultados espera
 ## Prueba manual: género literario
 
 Añade un libro con un género, lista el catálogo y comprueba que aparece. Préstalo y devuélvelo para verificar que el género se conserva. Intenta añadir otro libro sin género y confirma que se rechaza.
+
+## Pruebas del resumen estadístico
+
+| Caso | Preparación | Resultado esperado |
+|---|---|---|
+| Catálogo vacío | No añadir libros | Total, disponibles y prestados muestran 0; no hay errores. |
+| Libros de varios géneros | Añadir 2 novelas y 2 novelas cortas | El resumen muestra 2 libros de cada género. |
+| Disponibilidad | Prestar 1 de los 4 libros | Total: 4; disponibles: 3; prestados: 1. |
+
+### Ejemplo de resultado esperado
+
+Con 4 libros: 2 novelas y 2 novelas cortas; 3 disponibles y 1 prestado:
+
+```text
+Total de libros: 4
+Disponibles: 3
+Prestados: 1
+Libros por género:
+  Novela: 2
+  Novela corta: 2
+```
+
+Al elegir la opción de estadísticas con el catálogo vacío:
+
+```text
+Total de libros: 0
+Disponibles: 0
+Prestados: 0
+Libros por género:
+  (sin libros)
+```
