@@ -32,6 +32,12 @@ public class BibliotecaTest {
         comprobar(invalido && b.listar().size() == 1, "Validación de título vacío");
         comprobar(b.buscar("inexistente").isEmpty(), "Búsqueda sin coincidencias");
         comprobar(b.buscar(" ").isEmpty(), "Búsqueda vacía");
+        Libro d = b.agregar("Libro C", "Autor C", "Fantasía");
+        comprobar("Fantasía".equals(d.genero()), "Guardar género");
+        comprobar(b.prestar(d.id(), "Luis")
+        && "Fantasía".equals(b.listar().get(1).genero()), "Conservar género al prestar");
+        comprobar(b.devolver(d.id())
+        && "Fantasía".equals(b.listar().get(1).genero()), "Conservar género al devolver");
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
