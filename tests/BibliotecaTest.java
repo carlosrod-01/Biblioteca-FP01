@@ -45,6 +45,31 @@ public class BibliotecaTest {
         generoInvalido = true;
         }
         comprobar(generoInvalido, "Rechazar género vacío");
+          Biblioteca estadisticas = new Biblioteca();
+       comprobar(estadisticas.contarDisponibles() == 0
+               && estadisticas.contarPrestados() == 0
+               && estadisticas.contarPorGenero().isEmpty(),
+               "Estadísticas con catálogo vacío");
+
+       Libro novela1 = estadisticas.agregar("Novela A", "Autor A", "Novela");
+       estadisticas.agregar("Novela B", "Autor B", "Novela");
+       estadisticas.agregar("Relato A", "Autor C", "Novela corta");
+
+       comprobar(estadisticas.listar().size() == 3, "Total de libros en estadísticas");
+       comprobar(estadisticas.contarDisponibles() == 3
+               && estadisticas.contarPrestados() == 0,
+               "Conteo inicial de disponibilidad");
+
+       var porGenero = estadisticas.contarPorGenero();
+       comprobar(Integer.valueOf(2).equals(porGenero.get("Novela"))
+               && Integer.valueOf(1).equals(porGenero.get("Novela corta")),
+               "Conteo de libros por género");
+
+       estadisticas.prestar(novela1.id(), "Ana");
+       comprobar(estadisticas.contarDisponibles() == 2
+               && estadisticas.contarPrestados() == 1,
+               "Actualizar estadísticas tras un préstamo");
+        
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
